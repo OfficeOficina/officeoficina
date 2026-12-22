@@ -487,6 +487,7 @@
     if(innerWidth<=700){left=m;width=innerWidth-2*m;top=lg.bottom+12}                   // phone: under the logo, the full width
     else{left=Math.max(m,lg.right+m);width=innerWidth-2*left;top=Math.max(56,innerHeight*.07,lg.top+lg.height*.654+10)}   // the whole screen, clear of the logo on both sides, and just under the second O so its word never touches the grid
     var gb=document.getElementById("gridbtn");if(gb){var gr=gb.getBoundingClientRect();if(gr.height)top=Math.max(top,gr.bottom+12)}   // the grid starts below the little grid button
+    var sm=Math.round(width*.03);left+=sm;width-=2*sm;                                 // the whole grid a touch smaller (94%), still centred
     gridEl.style.left=left+"px";gridEl.style.width=width+"px";gridEl.style.top=top+"px";gridEl.style.height=Math.max(140,bottom-top)+"px";
   }
   function markFilter(f){gfilter=f;[].forEach.call(document.querySelectorAll(".logo .m[data-filter]"),function(m){var y=m.dataset.filter===f;m.classList.toggle("picked",y);m.setAttribute("aria-pressed",y?"true":"false")});stageEl.classList.toggle("filtered",!!f)}
