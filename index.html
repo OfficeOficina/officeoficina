@@ -38,6 +38,11 @@
   .gswset .gsw.sel i{outline-color:#000}
   .gswset .gsw:hover i{outline-color:#999}.gswset .gsw.sel:hover i{outline-color:#000}
   .gswset .gsw span{position:static;font:9pt/1.2 Arial,Helvetica,sans-serif;color:#000;text-align:center;white-space:nowrap}
+  /* General Saint Claire: a wide plan, so it may use more of the width of its square; opened, it grows into four squares, read as one */
+  .gsq.tiles .sq.gsc img{left:3%;width:94%}
+  .gpic.gsc{transition:left .65s cubic-bezier(.3,.1,.2,1),top .65s cubic-bezier(.3,.1,.2,1),width .65s cubic-bezier(.3,.1,.2,1),height .65s cubic-bezier(.3,.1,.2,1)}
+  .gpic.gsc::before{content:"";position:absolute;inset:1px 1px 0 1px;background:var(--bg)}
+  .gpic.gsc img{inset:4% 3%;width:94%;height:92%}
   /* the landing page: each project a big tile, the size of four squares, two to a row (one on a phone); scroll for more */
   .gsq.tiles{grid-template-columns:repeat(2,1fr)}
   @media (max-width:700px){.gsq.tiles{grid-template-columns:1fr}}
@@ -464,7 +469,9 @@
             "Lift them out and the top becomes a sieve; set them on the net, on the floor or back on the top. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."]}},
     {image:RCHAIR, kind:"object", name:"Roll Chair", sub:"Philadelphia, 2026", open:{image:RCHAIR, roll:true, cls:"rchair", stay:true, clear:true, big:"left", textAt:3, swAt:2,   // opens straight into the bare render; stay: the drawing stays in its square, its text takes the first; clear: every other project goes
       text:["Text to come: what it is, what it is made of and how it came about."]}},
-    {},{}, {},{},{},{}, {},{},{},{}];
+    {image:"projects/gsc/plan.webp", kind:"building", cls:"gsc", name:"General Saint Claire", sub:"Philadelphia, 2026", open:{image:"projects/gsc/plan.webp", cls:"gsc", stay:true, clear:true, big:true, textAt:0, phoneAt:1,   // the plan grows into four squares; phoneAt: on a phone it sits right under its text
+      text:["General Saint Claire","Philadelphia, 2026"]}},
+    {}, {},{},{},{}, {},{},{},{}];
   var gridEl=document.getElementById("gridv"),gsq=document.getElementById("gsq"),gdEl=null;
   var gfilter=null;                                                              // null: every project; "object" or "building": only those
   function gridBuild(){if(window.gridClose&&gfocus){gfocus.pic.remove();gfocus.tx.remove();gfocus.fl.forEach(function(e){e.remove()});gfocus=null;gsq.classList.remove("focus")}
@@ -472,7 +479,7 @@
     var nt=Math.max(np,cols>1?8:np);while(nt%tc)nt++;                          // the landing page: one big tile (four squares) per project, two to a row
     gsq.classList.add("tiles");gsq._tiles=nt;
     var h="";for(var p=0;p<nt;p++){var k=p<L.length?L[p]:-1,g=GRID[k]||{};
-      h+='<div class="sq'+(g.open?' has':'')+'" data-k="'+k+'">'+(g.image?'<img src="'+esc(g.image)+'" alt="'+esc(g.name||g.title||"")+'" loading="lazy">':'')+(g.title?'<span>'+esc(g.title)+'</span>':'')+(g.sub||g.name?'<span class="gcap"><b>'+esc(g.name||"")+'</b>'+(g.sub?esc(g.sub):"&nbsp;")+'</span>':'')+'</div>'}   // title and place, year under the drawing
+      h+='<div class="sq'+(g.open?' has':'')+(g.cls?' '+g.cls:'')+'" data-k="'+k+'">'+(g.image?'<img src="'+esc(g.image)+'" alt="'+esc(g.name||g.title||"")+'" loading="lazy">':'')+(g.title?'<span>'+esc(g.title)+'</span>':'')+(g.sub||g.name?'<span class="gcap"><b>'+esc(g.name||"")+'</b>'+(g.sub?esc(g.sub):"&nbsp;")+'</span>':'')+'</div>'}   // title and place, year under the drawing
     gsq.innerHTML=h;
   }
   function gridSmall(){                                                          // a project open: the grid of small squares, four to a row, empty
@@ -516,6 +523,7 @@
     var stay=g.open.stay;if(stay){nb=k?0:1;B=A}                                    // a drawing that stays put: its text goes in the first square
     if(g.open.textAt!=null&&cols>1)nb=g.open.textAt;                               // its text in a square of its own choosing
     if(g.open.big&&cols>1&&sqs[2*cols-1])B=g.open.big==="left"?union(rel(sqs[0]),rel(sqs[cols+1])):union(rel(sqs[cols-2]),rel(sqs[2*cols-1]));   // big: four squares as one (top right, or top left)   // big: the drawing grows into the top-right four squares, as one
+    if(cols===1&&g.open.phoneAt!=null)B=rel(sqs[g.open.phoneAt]);
     if(sqs[nb])sqs[nb].classList.add("nbr");                                    // the whole grid stays; only the next square makes room
     var pic=document.createElement("div");pic.className="gpic"+(g.open.cls?" "+g.open.cls:"");   // its own class from the start, so its render never shows while it grows
     if(g.open.scene){pic.classList.add("tscene");if(window.tableScene)tableScene(pic)}else pic.innerHTML='<img src="'+esc(g.open.image)+'" alt="'+esc((g.name||"")+" elevation")+'">'+(g.open.roll?'<canvas class="rnd" aria-label="'+esc((g.name||"")+" rendered")+'"></canvas>':g.open.render?'<img class="rnd" src="'+esc(g.open.render)+'" alt="'+esc((g.name||"")+" rendered")+'">':'');at(pic,A);gsq.appendChild(pic);
@@ -1335,6 +1343,8 @@ var BACKS = ["#000", "#fff"];
     [".gpic.rchair.rendered","Roll Chair: pick a material beside it to add its roll, then drag the roll down to unroll it over the back and the seat (and up to roll it again). Click the chair for the drawing."],
     [".gswset .gsw","Material: click to see the chair in it."],
     [".gpic.rchair","Roll Chair: click the chair to see it rendered (and again for the drawing). Click beside it, or press Esc, to go back to all the projects."],
+    [".gtext.gsc","General Saint Claire: click here, or press Esc, to go back to all the projects."],
+    [".gpic.gsc","General Saint Claire: the plan. Click beside it, or press Esc, to go back to all the projects."],
     [".gtext","Torre: the project's text. Click it, or press Esc, to go back to all the projects."],
     [".gpic","Hover over a floor to see its plan and a photo. Click it to make them big."],
     [".gfl","That floor: its plan and a photo. Click outside them to go back to the grid."],
