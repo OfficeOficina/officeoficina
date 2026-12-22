@@ -52,8 +52,8 @@
   @media (hover:hover){.m:hover .oword{clip-path:inset(0);pointer-events:auto}.m:hover .oword svg{transform:none}}
   .m.dragging .oword,.fly .oword,.skp .oword,.stage.lounging .oword{display:none}   /* only the dot itself is dragged, or flies into the card */
   .slit{transition:opacity .3s ease}
-  @media (max-width:700px){                                                      /* phones: the whole logo (shapes and words) at half size, with a bigger invisible area to tap */
-    .logo{--d:calc(var(--h)*.02975)}
+  @media (max-width:700px){                                                      /* phones: the whole logo (shapes and words) at about two thirds size, with a bigger invisible area to tap */
+    .logo{--d:calc(var(--h)*.0387)}
     .logo .m::after{inset:-1px -14px -1px -12px}
     .logo .m:first-of-type::after{top:-12px}
     .logo .tri::after{bottom:-14px}
