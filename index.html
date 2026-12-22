@@ -43,7 +43,8 @@
   @media (max-width:700px){.gsq.tiles{grid-template-columns:1fr}}
   .gsq.tiles .sq .gcap{font-size:16pt}
   /* the logo's O's are filters: point at one and the rest of its word slides out of it (O-BJECTS, O-FFICE); it stays out while that filter is on */
-  .m[data-filter]{cursor:pointer}
+  .m[data-filter],.m.tri{cursor:pointer}
+  .m.dragging{cursor:grabbing}
   .m[data-filter]:focus{outline:none}
   .oword{position:absolute;left:100%;top:0;height:100%;overflow:hidden;clip-path:inset(0 100% 0 0);transition:clip-path .4s cubic-bezier(.3,.1,.2,1);pointer-events:none}
   .oword svg{display:block;height:100%;fill:#000;transform:translateX(-30%);transition:transform .4s cubic-bezier(.3,.1,.2,1)}
@@ -164,7 +165,7 @@
   <div class="logo" aria-label="Office Oficina logo: click the first dot for the buildings, the second for the objects, or drag the shapes into the card">
     <!-- the two O's are filters: OFFICE (the top one) shows only the buildings in the grid, OBJECTS only the objects (the rest of the word slides out of the dot) -->
     <span class="m dot" data-filter="building" tabindex="0" role="button" aria-pressed="false" aria-label="Office: show only the buildings"><span class="oword" aria-hidden="true"><svg viewBox="0 -29.37 135.29 59.6" style="width:calc(var(--d)*2.270)"><path d="M14.15 1.88V16.68H10V-15.82H31.8V-12.16H14.15V-1.78H29.66V1.88ZM41.74 1.88V16.68H37.6V-15.82H59.4V-12.16H41.74V-1.78H57.26V1.88ZM70.27 -15.82V16.68H66.08V-15.82ZM76.69 0.81Q76.69 -1.42 77.07 -3.6Q77.45 -5.79 78.52 -8.15Q79.59 -10.51 81.17 -12.28Q82.76 -14.04 85.45 -15.2Q88.15 -16.35 91.54 -16.35Q102.15 -16.35 104.07 -5.74H99.83Q99.12 -9.22 97.02 -10.96Q94.93 -12.7 91.05 -12.7Q86.32 -12.7 83.58 -9.09Q80.84 -5.48 80.84 0.76Q80.84 6.87 83.69 10.46Q86.55 14.05 91.41 14.05Q95.42 14.05 97.56 11.8Q99.7 9.55 100.46 4.82H104.74Q103.26 17.71 91.36 17.71Q88.02 17.71 85.37 16.57Q82.71 15.43 81.13 13.69Q79.55 11.95 78.5 9.61Q77.45 7.27 77.07 5.13Q76.69 2.99 76.69 0.81ZM115.12 1.88V13.02H134.29V16.68H110.98V-15.82H133.49V-12.16H115.12V-1.78H132.82V1.88Z"/></svg></span></span><span class="m dot" data-filter="object" tabindex="0" role="button" aria-pressed="false" aria-label="Objects: show only the objects"><span class="oword" aria-hidden="true"><svg viewBox="0 -29.37 180.72 59.6" style="width:calc(var(--d)*3.032)"><path d="M34.25 7.41Q34.25 11.6 31.62 14.14Q28.99 16.68 24.67 16.68H10V-15.82H23.2Q25.92 -15.82 27.92 -15.02Q29.93 -14.22 30.93 -12.9Q31.93 -11.58 32.38 -10.27Q32.83 -8.95 32.83 -7.57Q32.83 -2.58 28.32 -0.48Q31.44 0.72 32.85 2.59Q34.25 4.46 34.25 7.41ZM22.17 -12.16H14.15V-1.82H22.17Q28.68 -1.82 28.68 -6.99Q28.68 -12.16 22.17 -12.16ZM24.27 13.02Q26.45 13.02 27.83 12.07Q29.21 11.11 29.66 9.95Q30.11 8.79 30.11 7.45Q30.11 4.91 28.59 3.37Q27.07 1.83 24.27 1.83H14.15V13.02ZM47.58 14.23Q50.44 14.23 51.51 12.36Q52.58 10.48 52.58 7.05V-15.82H56.72V8.57Q56.72 12.8 54.25 15.25Q51.77 17.71 47.54 17.71Q43.35 17.71 40.92 15.39Q38.49 13.07 38.49 9.1V6.25H42.72V8.34Q42.72 11.2 43.97 12.71Q45.22 14.23 47.58 14.23ZM69.07 1.88V13.02H88.24V16.68H64.92V-15.82H87.44V-12.16H69.07V-1.78H86.77V1.88ZM92.25 0.81Q92.25 -1.42 92.63 -3.6Q93.01 -5.79 94.08 -8.15Q95.15 -10.51 96.73 -12.28Q98.32 -14.04 101.01 -15.2Q103.71 -16.35 107.1 -16.35Q117.71 -16.35 119.63 -5.74H115.39Q114.68 -9.22 112.58 -10.96Q110.49 -12.7 106.61 -12.7Q101.88 -12.7 99.14 -9.09Q96.4 -5.48 96.4 0.76Q96.4 6.87 99.25 10.46Q102.11 14.05 106.97 14.05Q110.98 14.05 113.12 11.8Q115.26 9.55 116.02 4.82H120.29Q118.82 17.71 106.92 17.71Q103.58 17.71 100.92 16.57Q98.27 15.43 96.69 13.69Q95.11 11.95 94.06 9.61Q93.01 7.27 92.63 5.13Q92.25 2.99 92.25 0.81ZM139.15 -12.16V16.68H135.01V-12.16H124.31V-15.82H149.81V-12.16ZM167.28 14.05Q169.78 14.05 171.52 13.47Q173.26 12.89 174.08 11.95Q174.91 11.02 175.24 10.1Q175.58 9.19 175.58 8.16Q175.58 4.46 169.6 2.9L161.53 0.76Q155.16 -0.89 155.16 -6.81Q155.16 -11.23 158.26 -13.79Q161.35 -16.35 166.7 -16.35Q172.32 -16.35 175.44 -13.7Q178.56 -11.05 178.61 -6.28H174.68Q174.64 -9.44 172.54 -11.16Q170.45 -12.88 166.57 -12.88Q163.27 -12.88 161.29 -11.36Q159.3 -9.85 159.3 -7.39Q159.3 -5.52 160.51 -4.45Q161.71 -3.38 164.65 -2.58L172.81 -0.39Q176.11 0.5 177.92 2.64Q179.72 4.78 179.72 7.76Q179.72 9.06 179.39 10.33Q179.05 11.6 178.16 12.96Q177.27 14.32 175.89 15.34Q174.51 16.37 172.21 17.04Q169.91 17.71 167.02 17.71Q165.19 17.71 163.52 17.42Q161.84 17.13 160.11 16.35Q158.37 15.57 157.12 14.34Q155.87 13.11 155.05 11.06Q154.22 9.01 154.18 6.34H158.1V6.56Q158.1 7.94 158.52 9.15Q158.95 10.35 159.91 11.51Q160.86 12.67 162.76 13.36Q164.65 14.05 167.28 14.05Z"/></svg></span></span>
-    <span class="m tri"><svg viewBox="0 0 39 37" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L39 14.5V22.5L0 37Z"/></svg></span>
+    <span class="m tri" tabindex="0" role="button" aria-label="Back"><svg viewBox="0 0 39 37" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L39 14.5V22.5L0 37Z"/></svg></span>
   </div>
 
   <div class="card" id="card" tabindex="0" role="group" aria-label="Business card. Drag it, or use the arrow keys, to move it and reveal the text underneath. Fit the three logo shapes into its letters to unlock it.">
@@ -323,11 +324,12 @@
         wx=ox; wy=oy; w.style.transform="translate("+wx+"px,"+wy+"px)";
       }
     });
-    function up(){ var was=d; d=null; w.classList.remove("dragging"); if(was&&w.classList.contains("m")){ if(!was.moved){hintRelease();if(w.classList.contains("tri")){if(!w.classList.contains("mir")){w.classList.add("mir");return}w.classList.remove("mir");goBack();return}var wasLounge=document.querySelector(".stage").classList.contains("lounging");
+    function up(){ var was=d; d=null; w.classList.remove("dragging"); if(was&&w.classList.contains("m")){ if(!was.moved){hintRelease();if(w.classList.contains("tri")){triBack(w);return}var wasLounge=document.querySelector(".stage").classList.contains("lounging");
         if(!wasLounge&&w.dataset.filter){gridFilter(w.dataset.filter);setTimeout(function(){if(cardPosted())resetCard()},1100);return}   // an O: its projects; the card and the logo tidy up behind the scenes
         goHome();return} dropCheck(w); hintRelease(); setTimeout(skullCheck,30); }
       if(was&&!was.moved&&w.dataset.go) nav(w); }   // Work / About / Contact / Instagram
     w.addEventListener("pointerup",up);
+    if(w.classList.contains("tri"))w.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();triBack(w)}});
     if(w.dataset.filter)w.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();if(stageEl.classList.contains("lounging"))goHome();else gridFilter(w.dataset.filter)}});
     w.addEventListener("pointercancel",up);
   });
@@ -810,7 +812,13 @@
     addEventListener("pageshow",function(){document.documentElement.classList.remove("leaving");[].forEach.call(document.querySelectorAll(".vinyl,.sleeve"),function(v){v.remove()});st=null;drag=null});
   })();
 
-  /* ---- the mirrored A of the logo: one step back (north wall -> plan -> start; a project -> the index; the grid -> the index; ...) ---- */
+  /* ---- the A of the logo: one step back (north wall -> plan -> start; a project -> the index; the grid -> the index; ...) ---- */
+  /* click the triangle: it turns round into a back arrow, takes you one step back, and turns round again */
+  function triBack(m){
+    if(m._back)return;m._back=true;m.classList.add("mir");
+    setTimeout(goBack,320);setTimeout(function(){m.classList.remove("mir");m._back=false},900);
+  }
+  window.triBack=triBack;
   function goBack(){
     var st=document.querySelector(".stage"),lv=document.getElementById("loungev");
     if(st.classList.contains("gridded")){if(window.gridFocused&&gridFocused())gridClose();else setGrid(false);return}
@@ -1296,7 +1304,7 @@ var BACKS = ["#000", "#fff"];
   var TIPS=[                                         // first match wins: the most particular things first
     ["#helpq",function(){return on?"Help: click to turn help off (or press Esc).":"Help: click, then point at anything to see what it does."}],
     [".logo .dot",function(){if(document.querySelector(".stage").classList.contains("lounging"))return"Logo: click to go back to the start.";return(this.dataset.filter==="object"?"Objects: click to see only the objects; click again for all the projects.":"Office: click to see only the buildings; click again for all the projects.")+(card()?" Drag the shapes around; stack the two dots with the triangle to their left for a surprise.":" Or drag it into one of the card's O's.")}],
-    [".logo .tri",function(){return"Logo: click the triangle to mirror it, then again to go back one step."+(card()?"":" Or drag it into the card's A.")}],
+    [".logo .tri",function(){return"Back: click the triangle to go back one step."+(card()?"":" Or drag it into the card's A.")}],
     ["#gridbtn",function(){return document.querySelector(".stage").classList.contains("gridded")?"Grid: click to go back to the start.":"Grid: click to see all the projects as a grid of squares."}],
     ["#arrN","North: click to look at the north wall."],
     [".lvelev","North wall: the bench is a record shelf. Drag a record out of a cubby and drop it on the record player on the little table to play it. Click the wall to go back to the plan."],
@@ -1333,9 +1341,9 @@ var BACKS = ["#000", "#fff"];
     [".gridv","Grid: scroll to see all the squares. Esc or the little grid to close."],
     [".wheelpop","Colour: pick a colour on the wheel; the bar sets light or dark. Drag the edge to move it."],
     [".mailR","Drawing pad: draw with the mouse or a finger. The dot picks the colour. Send mails us your drawing."],
-    [".mailL","Message: write your name, email and message, then Send. Esc, or the logo's triangle twice, to close."],
+    [".mailL","Message: write your name, email and message, then Send. Esc, or the logo's triangle, to close."],
     ["#mix","Mix: shuffle the heads, bodies and legs."],
-    [".aboutbook","About: click a strip to flip it — head, body, legs. Esc, or the logo's triangle twice, to close."]
+    [".aboutbook","About: click a strip to flip it — head, body, legs. Esc, or the logo's triangle, to close."]
   ];
   function tipFor(el){
     for(var i=0;i<TIPS.length;i++){var hit=el&&el.closest&&el.closest(TIPS[i][0]);if(hit){var t=TIPS[i][1];return typeof t==="function"?t.call(hit):t}}

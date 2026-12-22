@@ -228,7 +228,7 @@ var SONGS = [
       var r=m.getBoundingClientRect();if(r.right<12||r.left>innerWidth-12||r.bottom<12||r.top>innerHeight-12){m._x=ox;m._y=oy;put()}
     });
     function up(){var was=d;d=null;m.classList.remove("dragging");if(!was)return;
-      if(!was.moved){hintOff();if(m.classList.contains("tri")&&!m.classList.contains("mir")){m.classList.add("mir");return}location.href=link.getAttribute("href");return}
+      if(!was.moved){hintOff();if(m.classList.contains("tri")){if(m._back)return;m._back=true;m.classList.add("mir");addEventListener("pageshow",function(){m._back=false;m.classList.remove("mir")});setTimeout(function(){location.href=link.getAttribute("href")},320);return}location.href=link.getAttribute("href");return}
       hintRelease();drop(m,put);setTimeout(skullCheck,30)}
     m.addEventListener("pointerup",up);m.addEventListener("pointercancel",function(){d=null;m.classList.remove("dragging");hintOff()});
   });

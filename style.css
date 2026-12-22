@@ -421,7 +421,7 @@ html.help,html.help *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 .gridbtn:focus-visible{outline:1px solid #000;outline-offset:3px}
 @media (max-width:700px){.gridbtn{top:calc(4vw + 12px);width:18px;height:18px}}
 
-/* the logo's A: one click mirrors it (the next click goes home) */
+/* the logo's A: one click turns it into a back arrow and goes one step back */
 .m.tri svg{transition:transform .35s cubic-bezier(.3,.1,.2,1)}
 .m.tri.mir svg{transform:scaleX(-1)}
 /* the little grid sits a bit lower, clear of the slot's click area */
